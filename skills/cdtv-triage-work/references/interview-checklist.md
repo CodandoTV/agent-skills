@@ -1,6 +1,6 @@
 # Interview checklist
 
-Loaded during Phase 2 of `local-triage-work`. The interview is the only interactive
+Loaded during Phase 2 of `cdtv-triage-work`. The interview is the only interactive
 phase before the plan, so every question must buy a decision the codebase cannot
 supply.
 

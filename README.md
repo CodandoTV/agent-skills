@@ -16,8 +16,8 @@ reading, drafting, checking, and git/GitHub mechanics; the human makes the
 decisions that change scope or reach GitHub. At each decision point, the agent
 proposes, the human approves, revises, or stops, and only then does the agent
 act and report back. Silence is not consent: an empty or skipped answer means
-stop or skip. No skill merges a PR or dismisses a review. `local-open-pr` is the
-only skill that pushes, and `human-code-review` is the only one that submits a
+stop or skip. No skill merges a PR or dismisses a review. `cdtv-open-pr` is the
+only skill that pushes, and `cdtv-human-code-review` is the only one that submits a
 review — only after the human explicitly picks a verdict.
 
 ```mermaid
@@ -42,20 +42,20 @@ sequenceDiagram
 
 | Skill | What it does | Trigger |
 |---|---|---|
-| [`local-triage-work`](skills/local-triage-work/SKILL.md) | Turns a GitHub issue link or a text description of a bug, feature, or tech debt into an agreed plan and local commits: interviews the user, designs a strategy, presents the plan for review, then on approval cuts a feature branch from the updated base branch and commits each step. Never pushes or opens a PR. | You paste an issue link or describe the work and ask to triage, plan, or implement it |
-| [`local-open-pr`](skills/local-open-pr/SKILL.md) | Opens the PR for the current branch with a fixed shape: one sentence for the problem target with a `Closes` line for each issue it resolves, one for how it is solved, then a Mermaid data-flow diagram of the Dart, Kotlin, and Python components the diff touches. | "open a PR", "raise a pull request", "put this up for review" |
-| [`local-code-review`](skills/local-code-review/SKILL.md) | Reviews a GitHub PR from a clone sitting on the PR's updated base branch: short PR summary, diff-health checklist, integration with the local code, tests and regressions, a green/yellow/orange/red diagnostic, then per-finding triage that publishes the accepted findings to GitHub. Read-only: never checks out or executes PR code. | You paste a `github.com/.../pull/...` URL and ask for a review |
-| [`human-code-review`](skills/human-code-review/SKILL.md) | Walks a human reviewer through a GitHub PR one file at a time: shows each file's diff, records **Pass** or **Comment** per file, then optionally publishes the collected comments and a human-chosen verdict as a GitHub review. Needs no clone and never executes PR code. | You paste a `github.com/.../pull/...` URL and ask for a human walkthrough or a file-by-file review |
-| [`local-address-pr-comments`](skills/local-address-pr-comments/SKILL.md) | Works through the open review threads and comments on a GitHub PR from a clone on its head branch. Each one prompts **Fix and resolve** (smallest change, one local commit, thread resolved), **Comment and resolve** (reply posted, thread resolved), or **Skip**. Never pushes: resolved threads point at commits only the local clone has until the user pushes. | You paste a `github.com/.../pull/...` URL and ask to address, fix, or answer the review comments |
+| [`cdtv-triage-work`](skills/cdtv-triage-work/SKILL.md) | Turns a GitHub issue link or a text description of a bug, feature, or tech debt into an agreed plan and local commits: interviews the user, designs a strategy, presents the plan for review, then on approval cuts a feature branch from the updated base branch and commits each step. Never pushes or opens a PR. | You paste an issue link or describe the work and ask to triage, plan, or implement it |
+| [`cdtv-open-pr`](skills/cdtv-open-pr/SKILL.md) | Opens the PR for the current branch with a fixed shape: one sentence for the problem target with a `Closes` line for each issue it resolves, one for how it is solved, then a Mermaid data-flow diagram of the Dart, Kotlin, and Python components the diff touches. | "open a PR", "raise a pull request", "put this up for review" |
+| [`cdtv-code-review`](skills/cdtv-code-review/SKILL.md) | Reviews a GitHub PR from a clone sitting on the PR's updated base branch: short PR summary, diff-health checklist, integration with the local code, tests and regressions, a green/yellow/orange/red diagnostic, then per-finding triage that publishes the accepted findings to GitHub. Read-only: never checks out or executes PR code. | You paste a `github.com/.../pull/...` URL and ask for a review |
+| [`cdtv-human-code-review`](skills/cdtv-human-code-review/SKILL.md) | Walks a human reviewer through a GitHub PR one file at a time: shows every changed file, records **Pass** or **Comment** per file, then optionally publishes the collected comments and a human-chosen verdict as a GitHub review. Needs no clone and never executes PR code. | You paste a `github.com/.../pull/...` URL and ask for a human walkthrough or a file-by-file review |
+| [`cdtv-address-pr-comments`](skills/cdtv-address-pr-comments/SKILL.md) | Works through the open review threads and comments on a GitHub PR from a clone on its head branch. Each one prompts **Fix and resolve** (smallest change, one local commit, thread resolved), **Comment and resolve** (reply posted, thread resolved), or **Skip**. Never pushes: resolved threads point at commits only the local clone has until the user pushes. | You paste a `github.com/.../pull/...` URL and ask to address, fix, or answer the review comments |
 
-The first four are stages of one pipeline, not alternatives: `local-triage-work`
+The first four are stages of one pipeline, not alternatives: `cdtv-triage-work`
 starts from an issue or a description and ends at local commits on a feature
-branch, `local-open-pr` starts once those commits exist and owns only the PR,
-`local-code-review` starts from a reviewer's clone and owns only the review, and
-`local-address-pr-comments` starts once comments exist and owns the local fixes
+branch, `cdtv-open-pr` starts once those commits exist and owns only the PR,
+`cdtv-code-review` starts from a reviewer's clone and owns only the review, and
+`cdtv-address-pr-comments` starts once comments exist and owns the local fixes
 and the replies to them.
 
-`human-code-review` is the human-driven counterpart to `local-code-review`: it
+`cdtv-human-code-review` is the human-driven counterpart to `cdtv-code-review`: it
 does not audit the diff for the reviewer, it shows each file and records the
 reviewer's decisions, then publishes them only on request. It needs no clone: the
 diff comes from `gh pr diff`.
@@ -66,8 +66,8 @@ Global (available in every project):
 
 ```bash
 npx skills add CodandoTV/agent-skills -g \
-  --skill local-triage-work --skill local-code-review --skill local-open-pr \
-  --skill local-address-pr-comments --skill human-code-review
+  --skill cdtv-triage-work --skill cdtv-code-review --skill cdtv-open-pr \
+  --skill cdtv-address-pr-comments --skill cdtv-human-code-review
 ```
 
 Preview without installing (lists what the repository contains):
@@ -81,8 +81,8 @@ that repository):
 
 ```bash
 npx skills add CodandoTV/agent-skills \
-  --skill local-triage-work --skill local-code-review --skill local-open-pr \
-  --skill local-address-pr-comments --skill human-code-review
+  --skill cdtv-triage-work --skill cdtv-code-review --skill cdtv-open-pr \
+  --skill cdtv-address-pr-comments --skill cdtv-human-code-review
 ```
 
 The installer symlinks into the detected agent directories by default. From a
@@ -91,42 +91,41 @@ local checkout where the source may move, add `--copy`.
 Manual install — copy the folders into any skill root your agent watches:
 
 ```bash
-cp -R skills/local-triage-work skills/local-code-review skills/local-open-pr \
-  skills/local-address-pr-comments skills/human-code-review ~/.agents/skills/
+cp -R skills/cdtv-triage-work skills/cdtv-code-review skills/cdtv-open-pr \
+  skills/cdtv-address-pr-comments skills/cdtv-human-code-review ~/.agents/skills/
 ```
 
 Update later with:
 
 ```bash
-npx skills update local-triage-work local-code-review local-open-pr \
-  local-address-pr-comments human-code-review
+npx skills update cdtv-triage-work cdtv-code-review cdtv-open-pr \
+  cdtv-address-pr-comments cdtv-human-code-review
 ```
 
 ## Versioning
 
 Versions are git tags. The installer has no semantic versioning of its own — a
 version is whatever ref you ask it to clone. Latest release:
-[v2.2.0](https://github.com/CodandoTV/agent-skills/releases/latest).
+[v3.0.0](https://github.com/CodandoTV/agent-skills/releases/latest).
 
 Installing without a ref follows `main`, so corrections arrive with
 `npx skills update` (recommended):
 
 ```bash
 npx skills add CodandoTV/agent-skills -g \
-  --skill local-triage-work --skill local-code-review --skill local-open-pr \
-  --skill local-address-pr-comments --skill human-code-review
+  --skill cdtv-triage-work --skill cdtv-code-review --skill cdtv-open-pr \
+  --skill cdtv-address-pr-comments --skill cdtv-human-code-review
 ```
 
 Pinning a release holds the skill still:
 
 ```bash
-npx skills add CodandoTV/agent-skills#v2.2.0 -g \
-  --skill local-triage-work --skill local-code-review --skill local-open-pr \
-  --skill local-address-pr-comments
+npx skills add CodandoTV/agent-skills#v3.0.0 -g \
+  --skill cdtv-triage-work --skill cdtv-code-review --skill cdtv-open-pr \
+  --skill cdtv-address-pr-comments --skill cdtv-human-code-review
 ```
 
-`human-code-review` is newer than v2.2.0; install without a ref, or pin a tag that
-contains it, before asking for that skill.
+v2.3.0 and earlier use the pre-rename names (`local-*`, `human-code-review`).
 
 That difference is not cosmetic. `npx skills update` re-resolves the ref recorded
 in the lock file, so a pinned install is frozen on that tag and never moves — to
@@ -187,27 +186,27 @@ and its lock entry then disagrees with your edits.
 
 ## Requirements
 
-The four `local-*` skills:
+The four clone-based skills:
 
 - `git`, with a clone of the repository the work belongs to.
 
-`local-triage-work` additionally uses an authenticated GitHub CLI (`gh auth login`,
+`cdtv-triage-work` additionally uses an authenticated GitHub CLI (`gh auth login`,
 `repo` scope) only when the input is a GitHub issue link, and runs the target
 repository's own test and typecheck commands.
 
-`local-code-review` additionally uses an authenticated `gh` (`repo` scope), `jq`,
+`cdtv-code-review` additionally uses an authenticated `gh` (`repo` scope), `jq`,
 and `ripgrep` (`rg`) or the agent's own search tool, and reads the local code around
 the diff, so the clone should be on an up-to-date base branch.
 
-`local-open-pr` uses an authenticated `gh` (`repo` scope) to resolve issues and create
+`cdtv-open-pr` uses an authenticated `gh` (`repo` scope) to resolve issues and create
 the PR, and draws its blast-radius diagram as Mermaid, so the component listing is
 limited to Dart, Kotlin, and Python files in the diff.
 
-`local-address-pr-comments` additionally uses an authenticated `gh` with write access
+`cdtv-address-pr-comments` additionally uses an authenticated `gh` with write access
 to the PR's repository (for replies and thread resolution), `jq`, and a clone checked
 out on the PR's head branch. It commits each accepted fix locally and never pushes.
 
-`human-code-review` needs no clone and never executes PR code: it uses an
+`cdtv-human-code-review` needs no clone and never executes PR code: it uses an
 authenticated `gh` (`repo` scope), `jq`, and network access to GitHub. Reading the
 PR and its diff needs read access; publishing a review needs permission to review
 the PR.
@@ -216,21 +215,21 @@ the PR.
 
 ```text
 skills/
-  human-code-review/
+  cdtv-human-code-review/
     SKILL.md
     references/
       publishing-review.md      # payload, file-level policy, error ladder
     scripts/
       split-patch.sh            # patch -> per-file sections + anchor map
       review-payload.jq         # decisions -> GitHub review payload
-  local-address-pr-comments/
+  cdtv-address-pr-comments/
     SKILL.md
     references/
       response-strategies.md     # how to fix vs. answer each kind of comment
     scripts/
       fetch-comments.sh          # comment queue from the GitHub API
       queue.jq                   # the queue and summary builder, over the fetched JSON
-  local-code-review/
+  cdtv-code-review/
     SKILL.md
     references/
       diff-health-checklist.md
@@ -238,9 +237,9 @@ skills/
       tests-and-regressions-checklist.md
     scripts/
       changed-lines.sh          # maps added lines to inline-comment anchors
-  local-open-pr/
+  cdtv-open-pr/
     SKILL.md
-  local-triage-work/
+  cdtv-triage-work/
     SKILL.md
     references/
       interview-checklist.md

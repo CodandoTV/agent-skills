@@ -17,6 +17,7 @@ def is_bot: (. // "") | endswith("[bot]");
 
 # The hidden marker every reply this skill posts ends with. The key after it is
 # the queue item's own `key`, so a later run can tell which item was answered.
+# It keeps its pre-rename name so replies posted before the rename are recognized.
 def reply_marker: "<!-- local-address-pr-comments:reply:";
 def reply_key_re: reply_marker + "([A-Za-z0-9:_-]+) -->";
 

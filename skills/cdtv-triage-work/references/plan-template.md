@@ -1,6 +1,6 @@
 # Plan template
 
-Loaded during Phase 4 of `local-triage-work`. The plan is a proposal, not a work
+Loaded during Phase 4 of `cdtv-triage-work`. The plan is a proposal, not a work
 order: nothing is created until the user chooses **Proceed**.
 
 ## Shape
@@ -76,7 +76,7 @@ Each step should leave the tree in a state the repository's checks still accept.
 - Base: `<remote>/<base>` @ `<short sha>`
 - Branch: `<type>/<slug>`, or the existing branch to reuse when Phase 0.2 chose reuse
 - Commits: one per completed step, conventional messages, local only
-- Nothing is pushed; `local-open-pr` opens the PR later
+- Nothing is pushed; `cdtv-open-pr` opens the PR later
 
 ### Out of scope / follow-ups
 

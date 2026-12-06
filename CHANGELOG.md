@@ -11,13 +11,33 @@ What the version numbers mean for a skill, which is not quite library software:
 
 - **Major** — renaming or removing a skill; changing which requests the skill claims
   (the trigger phrases and conditions in `description`); changing an output contract
-  something downstream depends on (the fixed PR shape of `local-open-pr`, the verdict
-  banner and inline comments of `local-code-review`); renaming or removing a file the
+  something downstream depends on (the fixed PR shape of `cdtv-open-pr`, the verdict
+  banner and inline comments of `cdtv-code-review`); renaming or removing a file the
   body cites.
 - **Minor** — a new checklist, reference, or capability; a new optional input.
 - **Patch** — wording, typos, prose tightened without moving triggers or outputs.
 
 ## [Unreleased]
+
+## [3.0.0] - 2026-12-06
+
+### Changed
+
+- Renamed every skill with the `cdtv-` prefix: `local-triage-work` →
+  `cdtv-triage-work`, `local-open-pr` → `cdtv-open-pr`, `local-code-review` →
+  `cdtv-code-review`, `local-address-pr-comments` → `cdtv-address-pr-comments`,
+  and `human-code-review` → `cdtv-human-code-review`. This is a breaking rename:
+  install and invoke the new names. The hidden GitHub markers keep their
+  pre-rename names so comments posted by earlier versions are still recognized.
+  Release sections below keep the names each release shipped under.
+
+### Fixed
+
+- `cdtv-human-code-review` now prints every changed file before its Pass/Comment
+  prompt: the file index is no longer capped at 60 rows, and binary, lockfile,
+  minified, and vendored sections are shown instead of collapsed. A display
+  audit blocks the summary until every file has been shown, unless the human
+  stopped the walkthrough early.
 
 ## [2.3.0] - 2026-12-05
 
@@ -119,7 +139,8 @@ What the version numbers mean for a skill, which is not quite library software:
 - `tools/validate-skills.py` plus the `validate-skills` workflow, keeping frontmatter,
   the catalog description cap, and the paths cited by each body in sync.
 
-[Unreleased]: https://github.com/CodandoTV/agent-skills/compare/v2.3.0...HEAD
+[Unreleased]: https://github.com/CodandoTV/agent-skills/compare/v3.0.0...HEAD
+[3.0.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v3.0.0
 [2.3.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v2.3.0
 [2.2.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v2.2.0
 [2.1.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v2.1.0

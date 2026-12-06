@@ -1,5 +1,5 @@
 ---
-name: local-open-pr
+name: cdtv-open-pr
 description: Open a pull request for the current branch with a fixed-shape description — one sentence for the problem target with a Closes <issueLink> line for each issue the change resolves, one for how it is solved, then a Mermaid data-flow diagram of the Dart, Kotlin, and Python components the change touches. Use once the work is committed and pushed, when the user says "open a PR", "raise/create a pull request", or "put this up for review".
 ---
 
@@ -13,7 +13,7 @@ Every PR this skill creates carries the same **fixed shape**: one sentence namin
 
 Short is the point. One sentence per section; the `Closes` line is a reference, not prose, and the diagram carries the structure that prose would spend a paragraph on. When the filtered diff touches no such file, say so in one line instead of drawing a diagram.
 
-`local-triage-work` owns branch + commit. This skill starts once commits exist and owns only the PR.
+`cdtv-triage-work` owns branch + commit. This skill starts once commits exist and owns only the PR.
 
 ## Process
 
@@ -172,7 +172,7 @@ gh pr create \
   --base <base> \
   --head <head> \
   --title "<title>" \
-  --body-file /tmp/local-open-pr-body.md
+  --body-file /tmp/cdtv-open-pr-body.md
 ```
 
 If `gh` is missing or `gh auth status` fails, stop and say what to install or run.

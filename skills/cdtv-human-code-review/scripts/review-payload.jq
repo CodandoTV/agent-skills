@@ -1,11 +1,11 @@
 # Build the payload for GitHub's "Create a review for a pull request" endpoint
-# from the decisions collected by human-code-review.
+# from the decisions collected by cdtv-human-code-review.
 #
 # Inputs (all via jq -n):
 #   --arg     commitId   the PR head SHA the review is submitted against
 #   --arg     event      APPROVE | COMMENT | REQUEST_CHANGES
 #   --arg     note       optional overall note; an empty string omits it
-#   --arg     marker     e.g. "human-code-review:abcdef123456"
+#   --arg     marker     stable pre-rename marker, e.g. "human-code-review:abcdef123456"
 #   --argjson total      number of changed files in the PR
 #   --slurpfile decisions  a one-element array holding the decisions array
 #

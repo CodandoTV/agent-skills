@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Fixture tests for the patch splitter shipped by human-code-review.
+# Fixture tests for the patch splitter shipped by cdtv-human-code-review.
 #
 #     bash tools/test-split-patch.sh
 #
-# The splitter is skills/human-code-review/scripts/split-patch.sh. Every case
+# The splitter is skills/cdtv-human-code-review/scripts/split-patch.sh. Every case
 # feeds a canned git-style diff through it and asserts the per-file rows and
 # the added-line anchors. No network, no gh, no repository state.
 #
@@ -12,7 +12,7 @@
 set -euo pipefail
 
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-SCRIPT=$REPO_ROOT/skills/human-code-review/scripts/split-patch.sh
+SCRIPT=$REPO_ROOT/skills/cdtv-human-code-review/scripts/split-patch.sh
 TMP=$(mktemp -d "${TMPDIR:-/tmp}/test-split-patch.XXXXXX")
 trap 'rm -rf "$TMP"' EXIT
 

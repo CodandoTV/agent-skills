@@ -1,5 +1,5 @@
 ---
-name: local-code-review
+name: cdtv-code-review
 description: >-
   Review a GitHub pull request from a local clone checked out on the PR's updated
   base branch. Prints a short summary, then reviews the diff against a
@@ -43,7 +43,7 @@ case "$PR_URL" in
   https://github.com/*/pull/*|http://github.com/*/pull/*) ;;
   *) echo "Not a github.com pull request URL."; exit 1 ;;
 esac
-SCRATCH=$(mktemp -d "${TMPDIR:-/tmp}/local-code-review.XXXXXX")
+SCRATCH=$(mktemp -d "${TMPDIR:-/tmp}/cdtv-code-review.XXXXXX")
 gh auth status
 gh pr view "$PR_URL" --json number,url,state,isDraft,baseRefName,headRefName,headRefOid,headRepository,title,body,author,commits,files,additions,deletions,changedFiles,mergeable,mergeStateStatus,isCrossRepository,closingIssuesReferences > "$SCRATCH/pr.json"
 ```
@@ -280,7 +280,7 @@ An empty or skipped answer means **skip**; never publish by default. If no inter
 
 ### Publishing ladder
 
-Write the comment body to a temp file and add the hidden marker `<!-- local-code-review:<FID> -->`. Look for an existing comment with that marker first; PATCH it instead of creating a duplicate.
+Write the comment body to a temp file and add the hidden marker `<!-- local-code-review:<FID> -->`. Look for an existing comment with that marker first; PATCH it instead of creating a duplicate. The marker keeps its pre-rename name (`local-code-review`) so comments posted by earlier versions are still found.
 
 ```bash
 # Existing inline review comment?
@@ -320,7 +320,7 @@ Comment body:
 
 **Suggested fix:** <fix>
 
-`<path>:<line>` · local-code-review · step <n>
+`<path>:<line>` · cdtv-code-review · step <n>
 <!-- local-code-review:<FID> -->
 ```
 

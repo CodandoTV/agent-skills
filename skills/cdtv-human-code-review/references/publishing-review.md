@@ -61,6 +61,8 @@ The body ends with:
 <!-- human-code-review:<first 12 chars of head sha> -->
 ```
 
+The marker keeps its pre-rename name so reviews posted by earlier versions are still found.
+
 Before posting, list reviews by the authenticated viewer and look for that marker:
 
 ```bash

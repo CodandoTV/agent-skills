@@ -1,19 +1,20 @@
 #!/usr/bin/env bash
-# Fixture tests for the comment queue builder shipped by local-address-pr-comments.
+# Fixture tests for the comment queue builder shipped by cdtv-address-pr-comments.
 #
 #     bash tools/test-fetch-comments.sh
 #
-# The builder is skills/local-address-pr-comments/scripts/queue.jq. Every case
+# The builder is skills/cdtv-address-pr-comments/scripts/queue.jq. Every case
 # feeds canned GitHub payloads through it and asserts the queue and the counts.
 # No network, no gh, no repository state: this is the only part of the skill that
-# can be checked without a live pull request.
+# can be checked without a live pull request. The reply marker keeps its pre-rename
+# name so comments posted before the rename are still recognized.
 #
 # Exit 0 when every case passes, 1 otherwise.
 
 set -euo pipefail
 
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-SKILL_DIR=$REPO_ROOT/skills/local-address-pr-comments
+SKILL_DIR=$REPO_ROOT/skills/cdtv-address-pr-comments
 QUEUE=$SKILL_DIR/scripts/queue.jq
 TMP=$(mktemp -d "${TMPDIR:-/tmp}/test-fetch-comments.XXXXXX")
 trap 'rm -rf "$TMP"' EXIT

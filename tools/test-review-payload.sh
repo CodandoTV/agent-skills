@@ -1,18 +1,19 @@
 #!/usr/bin/env bash
-# Fixture tests for the review payload builder shipped by human-code-review.
+# Fixture tests for the review payload builder shipped by cdtv-human-code-review.
 #
 #     bash tools/test-review-payload.sh
 #
-# The builder is skills/human-code-review/scripts/review-payload.jq. Every case
+# The builder is skills/cdtv-human-code-review/scripts/review-payload.jq. Every case
 # feeds canned decisions through it and asserts the inline comments and the
-# review body. No network, no gh, no repository state.
+# review body. No network, no gh, no repository state. The review marker keeps its
+# pre-rename name so reviews posted before the rename are still recognized.
 #
 # Exit 0 when every case passes, 1 otherwise.
 
 set -euo pipefail
 
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-PAYLOAD=$REPO_ROOT/skills/human-code-review/scripts/review-payload.jq
+PAYLOAD=$REPO_ROOT/skills/cdtv-human-code-review/scripts/review-payload.jq
 TMP=$(mktemp -d "${TMPDIR:-/tmp}/test-review-payload.XXXXXX")
 trap 'rm -rf "$TMP"' EXIT
 

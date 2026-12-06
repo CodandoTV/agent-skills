@@ -1,5 +1,5 @@
 ---
-name: local-address-pr-comments
+name: cdtv-address-pr-comments
 description: >-
   Work through the review comments on a GitHub pull request from a local clone,
   one prompt per thread or comment: Fix and resolve (change the code, commit it
@@ -13,7 +13,7 @@ description: >-
 
 Turn a pull request's review comments into **local commits and GitHub replies**, one decision per comment. The user's choice is the product: nothing is fixed, answered, or resolved without it.
 
-This is not `local-code-review`, which reviews the diff and publishes new findings. Use this skill once the comments exist and the work is to act on them, one by one.
+This is not `cdtv-code-review`, which reviews the diff and publishes new findings. Use this skill once the comments exist and the work is to act on them, one by one.
 
 **Inputs:** `PR_URL` (required), a clone of the PR's repository with the PR's **head branch** checked out at or after the PR head commit, and a clean working tree.
 
@@ -48,7 +48,7 @@ case "$PR_URL" in
   https://github.com/*/pull/*|http://github.com/*/pull/*) ;;
   *) echo "Not a github.com pull request URL."; exit 1 ;;
 esac
-SCRATCH=$(mktemp -d "${TMPDIR:-/tmp}/local-address-pr-comments.XXXXXX")
+SCRATCH=$(mktemp -d "${TMPDIR:-/tmp}/cdtv-address-pr-comments.XXXXXX")
 gh auth status
 gh pr view "$PR_URL" \
   --json number,url,state,isDraft,baseRefName,headRefName,headRefOid,headRepository,isCrossRepository,author,title \
@@ -246,7 +246,7 @@ Only after the user chooses it.
 <!-- local-address-pr-comments:reply:<key> -->
 ```
 
-`<key>` is the item's `key` exactly as the queue carries it: `thread:<thread id>`, `review:<review id>`, or `comment:<comment id>`. The queue builder reads every marker back on the next run and matches it against those keys, so this one line is what stops a re-run from prompting the item again or posting the reply twice.
+`<key>` is the item's `key` exactly as the queue carries it: `thread:<thread id>`, `review:<review id>`, or `comment:<comment id>`. The queue builder reads every marker back on the next run and matches it against those keys, so this one line is what stops a re-run from prompting the item again or posting the reply twice. The marker keeps its pre-rename name so replies posted by earlier versions are still recognized.
 
 5. Re-check the PR state and head. Post, with `REPLY_TO_COMMENT_ID` set from the item's `reply_to_comment_id`:
 
