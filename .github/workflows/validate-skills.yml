@@ -27,6 +27,12 @@ jobs:
       - name: Test the comment queue builder
         run: bash tools/test-fetch-comments.sh
 
+      - name: Test the patch splitter
+        run: bash tools/test-split-patch.sh
+
+      - name: Test the review payload builder
+        run: bash tools/test-review-payload.sh
+
       # The unit checks above can pass while discovery still fails: the installer
       # walks the tree differently (one level per root, root SKILL.md wins unless
       # --full-depth). Listing through the real CLI is the end-to-end check.

@@ -4,7 +4,7 @@ SHELL := /bin/bash
 
 help:
 	@echo "validate   frontmatter, catalog description cap, cited paths"
-	@echo "test       fixture tests for the comment queue builder"
+	@echo "test       fixture tests for the comment queue, patch splitter, review payload"
 	@echo "drift      compare the installed skills with this checkout (exit 1 on drift)"
 	@echo "sync       pull edits from the installed copy into this checkout (dry run: sync-dry)"
 	@echo "deploy     copy this checkout into the installed copy"
@@ -16,6 +16,8 @@ validate:
 
 test:
 	bash tools/test-fetch-comments.sh
+	bash tools/test-split-patch.sh
+	bash tools/test-review-payload.sh
 
 drift:
 	bash tools/drift.sh

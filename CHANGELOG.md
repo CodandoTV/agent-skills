@@ -19,6 +19,27 @@ What the version numbers mean for a skill, which is not quite library software:
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-05
+
+### Added
+
+- `human-code-review` — walk a GitHub pull request one file at a time: show each
+  file's diff, record the human's **Pass** or **Comment** decision, then
+  optionally publish the collected comments and a human-chosen verdict as a
+  GitHub review. No clone is required and PR code is never executed.
+- `skills/human-code-review/scripts/split-patch.sh` — split a `gh pr diff` patch
+  into per-file sections plus a tab-separated path/anchor map.
+- `skills/human-code-review/scripts/review-payload.jq` — build the create-review
+  payload, putting line comments inline and file-level comments in the body.
+- `tools/test-split-patch.sh` and `tools/test-review-payload.sh` — fixture tests
+  for both scripts, run by `make test` and CI.
+
+### Changed
+
+- README documents the fifth skill, its install and update commands, its
+  requirements, and the new layout entries.
+- `make test` and the validate workflow run the two new fixture tests.
+
 ## [2.2.0] - 2026-11-17
 
 ### Added
@@ -98,7 +119,8 @@ What the version numbers mean for a skill, which is not quite library software:
 - `tools/validate-skills.py` plus the `validate-skills` workflow, keeping frontmatter,
   the catalog description cap, and the paths cited by each body in sync.
 
-[Unreleased]: https://github.com/CodandoTV/agent-skills/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/CodandoTV/agent-skills/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v2.3.0
 [2.2.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v2.2.0
 [2.1.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v2.1.0
 [2.0.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v2.0.0
