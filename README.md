@@ -43,7 +43,7 @@ sequenceDiagram
 | Skill | What it does | Trigger |
 |---|---|---|
 | [`cdtv-triage-work`](skills/cdtv-triage-work/SKILL.md) | Turns a GitHub issue link or a text description of a bug, feature, or tech debt into an agreed plan and local commits: interviews the user, designs a strategy, presents the plan for review, then on approval cuts a feature branch from the updated base branch and commits each step. Never pushes or opens a PR. | You paste an issue link or describe the work and ask to triage, plan, or implement it |
-| [`cdtv-open-pr`](skills/cdtv-open-pr/SKILL.md) | Opens the PR for the current branch with a fixed shape: one sentence for the problem target with a `Closes` line for each issue it resolves, one for how it is solved, then a Mermaid data-flow diagram of the Dart, Kotlin, and Python components the diff touches. | "open a PR", "raise a pull request", "put this up for review" |
+| [`cdtv-open-pr`](skills/cdtv-open-pr/SKILL.md) | Opens the PR for the current branch with a fixed shape: one sentence for the problem target with a `Closes` line for each issue it resolves, one for how it is solved, then a Mermaid diagram chosen by the change — a sequence diagram for communicating components, a high-level data-flow diagram for a bug fix, or an app-to-dependency diagram for a dependency update. | "open a PR", "raise a pull request", "put this up for review" |
 | [`cdtv-code-review`](skills/cdtv-code-review/SKILL.md) | Reviews a GitHub PR from a clone sitting on the PR's updated base branch: short PR summary, diff-health checklist, integration with the local code, tests and regressions, a green/yellow/orange/red diagnostic, then per-finding triage that publishes the accepted findings to GitHub. Read-only: never checks out or executes PR code. | You paste a `github.com/.../pull/...` URL and ask for a review |
 | [`cdtv-human-code-review`](skills/cdtv-human-code-review/SKILL.md) | Walks a human reviewer through a GitHub PR one file at a time: shows every changed file, records **Pass** or **Comment** per file, then optionally publishes the collected comments and a human-chosen verdict as a GitHub review. Needs no clone and never executes PR code. | You paste a `github.com/.../pull/...` URL and ask for a human walkthrough or a file-by-file review |
 | [`cdtv-address-pr-comments`](skills/cdtv-address-pr-comments/SKILL.md) | Works through the open review threads and comments on a GitHub PR from a clone on its head branch. Each one prompts **Fix and resolve** (smallest change, one local commit, thread resolved), **Comment and resolve** (reply posted, thread resolved), or **Skip**. Never pushes: resolved threads point at commits only the local clone has until the user pushes. | You paste a `github.com/.../pull/...` URL and ask to address, fix, or answer the review comments |
@@ -106,7 +106,7 @@ npx skills update cdtv-triage-work cdtv-code-review cdtv-open-pr \
 
 Versions are git tags. The installer has no semantic versioning of its own — a
 version is whatever ref you ask it to clone. Latest release:
-[v3.0.0](https://github.com/CodandoTV/agent-skills/releases/latest).
+[v4.0.0](https://github.com/CodandoTV/agent-skills/releases/latest).
 
 Installing without a ref follows `main`, so corrections arrive with
 `npx skills update` (recommended):
@@ -120,7 +120,7 @@ npx skills add CodandoTV/agent-skills -g \
 Pinning a release holds the skill still:
 
 ```bash
-npx skills add CodandoTV/agent-skills#v3.0.0 -g \
+npx skills add CodandoTV/agent-skills#v4.0.0 -g \
   --skill cdtv-triage-work --skill cdtv-code-review --skill cdtv-open-pr \
   --skill cdtv-address-pr-comments --skill cdtv-human-code-review
 ```
@@ -199,8 +199,10 @@ and `ripgrep` (`rg`) or the agent's own search tool, and reads the local code ar
 the diff, so the clone should be on an up-to-date base branch.
 
 `cdtv-open-pr` uses an authenticated `gh` (`repo` scope) to resolve issues and create
-the PR, and draws its blast-radius diagram as Mermaid, so the component listing is
-limited to Dart, Kotlin, and Python files in the diff.
+the PR, and draws its diagram as Mermaid: a sequence diagram when changed components
+communicate, a high-level data-flow diagram for a bug fix, and an app-to-dependency
+diagram for a dependency update. The component listing is limited to Dart, Kotlin, and
+Python files; the dependency diagram reads the declaration files in the diff instead.
 
 `cdtv-address-pr-comments` additionally uses an authenticated `gh` with write access
 to the PR's repository (for replies and thread resolution), `jq`, and a clone checked

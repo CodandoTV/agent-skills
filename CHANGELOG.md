@@ -19,6 +19,17 @@ What the version numbers mean for a skill, which is not quite library software:
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-06
+
+### Changed
+
+- `cdtv-open-pr` now picks the PR diagram from the kind of change: a sequence
+  diagram when two or more changed Dart, Kotlin, or Python components exchange
+  calls or data, a high-level data-flow diagram for a bug fix with the fixed
+  component marked, and an app-to-dependency diagram with the old and new
+  versions for a dependency update. The diagram still sits under `## Blast
+  radius`, but the fixed PR shape changes, so this is a major release.
+
 ## [3.0.0] - 2026-12-06
 
 ### Changed
@@ -139,7 +150,8 @@ What the version numbers mean for a skill, which is not quite library software:
 - `tools/validate-skills.py` plus the `validate-skills` workflow, keeping frontmatter,
   the catalog description cap, and the paths cited by each body in sync.
 
-[Unreleased]: https://github.com/CodandoTV/agent-skills/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/CodandoTV/agent-skills/compare/v4.0.0...HEAD
+[4.0.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v4.0.0
 [3.0.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v3.0.0
 [2.3.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v2.3.0
 [2.2.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v2.2.0
