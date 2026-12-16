@@ -90,9 +90,10 @@ Fetch the PR head's root `.gitattributes` read-only when present (an absent `.gi
 if gh api -H "Accept: application/vnd.github.raw+json" \
   "repos/$HEAD_REPO_SLUG/contents/.gitattributes?ref=$HEAD_SHA" \
   > "$SCRATCH/gitattributes.tmp" 2>/dev/null \
-  || gh api -H "Accept: application/vnd.github.raw+json" \
-    "repos/$REPO_SLUG/contents/.gitattributes?ref=$HEAD_SHA" \
-    > "$SCRATCH/gitattributes.tmp" 2>/dev/null; then
+  || { [ "$HEAD_REPO_SLUG" != "$REPO_SLUG" ] \
+    && gh api -H "Accept: application/vnd.github.raw+json" \
+      "repos/$REPO_SLUG/contents/.gitattributes?ref=$HEAD_SHA" \
+      > "$SCRATCH/gitattributes.tmp" 2>/dev/null; }; then
   mv "$SCRATCH/gitattributes.tmp" "$SCRATCH/gitattributes"
 fi
 rm -f "$SCRATCH/gitattributes.tmp"
