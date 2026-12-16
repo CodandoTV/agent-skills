@@ -358,8 +358,8 @@ function is_generated_path(p,    base) {
   if (base ~ /\.pb\.(ts|js|d\.ts|cc|h|swift)$/ || base ~ /\.grpc\.swift$/) return 1
 
   # Common codegen suffixes across languages.
-  if (base ~ /\.(generated|gen)\.[^.]+$/) return 1
-  if (base ~ /_generated\.[^.]+$/ || base ~ /_gen\.go$/) return 1
+  if (base ~ /\.(generated|gen)\..+$/) return 1
+  if (base ~ /_generated\..+$/ || base ~ /_gen\.go$/) return 1
   if (base ~ /\.(designer|g|g\.i)\.cs$/) return 1
 
   # Minified assets and sourcemaps.

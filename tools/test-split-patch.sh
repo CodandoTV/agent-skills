@@ -371,6 +371,43 @@ check "builtin-gen keeps only 2 section files" \
 check "builtin-gen section 0002 is package-lock.json" \
   "diff --git a/package-lock.json b/package-lock.json" "$(head -n 1 "$OUT/sections/0002.patch")"
 
+# --- codegen suffixes followed by multi-dot extensions -----------------------
+OUT=$TMP/multi-dot-gen
+cat > "$TMP/multi-dot-gen.patch" <<'PATCH'
+diff --git a/src/types.generated.d.ts b/src/types.generated.d.ts
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/src/types.generated.d.ts
+@@ -0,0 +1 @@
++export type A = string;
+diff --git a/src/api.gen.d.ts b/src/api.gen.d.ts
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/src/api.gen.d.ts
+@@ -0,0 +1 @@
++export type B = string;
+diff --git a/src/schema_generated.graphql.ts b/src/schema_generated.graphql.ts
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/src/schema_generated.graphql.ts
+@@ -0,0 +1 @@
++export type C = string;
+diff --git a/src/types.d.ts b/src/types.d.ts
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/src/types.d.ts
+@@ -0,0 +1 @@
++export type D = string;
+PATCH
+split "$TMP/multi-dot-gen.patch" "$OUT"
+check "multi-dot-gen exits 0" 0 "$SPLIT_STATUS"
+expect_files "$OUT" "$(printf '1\tadded\t1\t0\t0\tsrc/types.d.ts\t\tsections/0001.patch')"
+expect_ignored "$OUT" "$(printf 'src/types.generated.d.ts\tadded\t1\t0\tgenerated\nsrc/api.gen.d.ts\tadded\t1\t0\tgenerated\nsrc/schema_generated.graphql.ts\tadded\t1\t0\tgenerated')"
+
 # --- top-of-file generated headers vs generator code / removed headers -------
 OUT=$TMP/markers
 cat > "$TMP/markers.patch" <<'PATCH'
