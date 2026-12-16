@@ -6,7 +6,8 @@
 #   --arg     event      APPROVE | COMMENT | REQUEST_CHANGES
 #   --arg     note       optional overall note; an empty string omits it
 #   --arg     marker     stable pre-rename marker, e.g. "human-code-review:abcdef123456"
-#   --argjson total      number of changed files in the PR
+#   --argjson total      number of reviewable (non-generated) files in the PR
+#   --argjson ignored    optional count of ignored generated files (defaults to 0)
 #   --slurpfile decisions  a one-element array holding the decisions array
 #
 # A decision is:
@@ -21,6 +22,7 @@
 # comment type.
 
 ($decisions[0] // []) as $d
+| ($ARGS.named.ignored // 0) as $ignored
 | ([ $d[] | select(.decision == "pass") ] | length) as $passed
 | ([ $d[] | select(.decision == "comment") ] | length) as $commented
 | ([ $d[] | select(.decision == "comment" and (.comment.line != null)) ] | length) as $inline
@@ -47,7 +49,9 @@
    ]) as $fileComments
 
 | (
-    "## Human code review — \($reviewed)/\($total) files\n\n"
+    "## Human code review — \($reviewed)/\($total) files"
+    + (if $ignored > 0 then " (\($ignored) generated ignored)" else "" end)
+    + "\n\n"
     + (if $reviewed < $total
        then "**Partial walkthrough:** \($reviewed) of \($total) files reviewed.\n\n"
        else ""

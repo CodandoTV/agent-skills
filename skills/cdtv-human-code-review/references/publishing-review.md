@@ -40,7 +40,7 @@ gh api --method POST "repos/$OWNER/$REPO/pulls/$N/reviews" \
 }
 ```
 
-- `body` is **required** for `COMMENT` and `REQUEST_CHANGES`; it is always non-empty here because the generated summary and marker are included.
+- `body` is **required** for `COMMENT` and `REQUEST_CHANGES`; it is always non-empty here because the generated summary (including `(<N> generated ignored)` in the heading when `ignored > 0`) and marker are included.
 - `comments[]` is only for line-anchored comments. `path` and `body` are required; `line` + `side: RIGHT` for a single line; `start_line` + `start_side: RIGHT` for a range.
 - `side: RIGHT` means the new side of the diff. Anchors are added lines only; the walkthrough validates them against `anchors.tsv`.
 
@@ -117,7 +117,7 @@ If the fallback also fails, print the API error, state that nothing was publishe
 Include:
 
 - review `html_url`, `state`, and the event;
-- `Reviewed x/y · Passed p · Commented c (i inline, f in the body) · Not reviewed z`;
+- `Reviewed x/y · Passed p · Commented c (i inline, f in the body) · Not reviewed z` (plus `· Ignored g generated` when `N_IGNORED > 0`);
 - the head SHA the review was submitted against;
 - whether the body-only fallback was used;
 - “Nothing was merged, closed, or dismissed.”;
