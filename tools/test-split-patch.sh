@@ -518,6 +518,48 @@ expect_files "$OUT" "$(printf '1\tmodified\t1\t0\t0\t.gitattributes\t\tsections/
 expect_anchors "$OUT" "$(printf '1\t.gitattributes\t2\n2\tlib/keep.g.dart\t1\n2\tlib/keep.g.dart\t2\n3\tsrc/unignored.pb.go\t1')"
 expect_ignored "$OUT" "$(printf 'yarn.lock\tmodified\t1\t1\tgitattributes\npackage-lock.json\tmodified\t1\t1\tgitattributes\ndocs/api/v1/index.html\tadded\t1\t0\tgitattributes\nsnapshots/home.snap\tadded\t1\t0\tgitattributes\ngenerated dir/out.txt\tadded\t1\t0\tgitattributes\nlib/reset.g.dart\tadded\t1\t0\tgenerated')"
 
+# --- negated bracket globs in .gitattributes never match "/" -----------------
+OUT=$TMP/gitattr-negated
+cat > "$TMP/gitattributes-negated" <<'ATTR'
+src/foo[!a]bar.ts linguist-generated
+src/baz[^]a]qux.ts linguist-generated
+ATTR
+
+cat > "$TMP/gitattr-negated.patch" <<'PATCH'
+diff --git a/src/foo/bar.ts b/src/foo/bar.ts
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/src/foo/bar.ts
+@@ -0,0 +1 @@
++export const a = 1;
+diff --git a/src/fooxbar.ts b/src/fooxbar.ts
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/src/fooxbar.ts
+@@ -0,0 +1 @@
++export const b = 1;
+diff --git a/src/baz/qux.ts b/src/baz/qux.ts
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/src/baz/qux.ts
+@@ -0,0 +1 @@
++export const c = 1;
+diff --git a/src/bazxqux.ts b/src/bazxqux.ts
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/src/bazxqux.ts
+@@ -0,0 +1 @@
++export const d = 1;
+PATCH
+split_with_attr "$TMP/gitattributes-negated" "$TMP/gitattr-negated.patch" "$OUT"
+check "gitattributes negated class exits 0" 0 "$SPLIT_STATUS"
+expect_files "$OUT" "$(printf '1\tadded\t1\t0\t0\tsrc/foo/bar.ts\t\tsections/0001.patch\n2\tadded\t1\t0\t0\tsrc/baz/qux.ts\t\tsections/0002.patch')"
+expect_ignored "$OUT" "$(printf 'src/fooxbar.ts\tadded\t1\t0\tgitattributes\nsrc/bazxqux.ts\tadded\t1\t0\tgitattributes')"
+
 # --- a PR where every file is generated exits 0 with empty files.tsv ---------
 OUT=$TMP/all-generated
 cat > "$TMP/all-generated.patch" <<'PATCH'

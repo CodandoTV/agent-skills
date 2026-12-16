@@ -205,8 +205,16 @@ function glob_to_ere(pat,    re, i, n, c, nc, j, cls) {
       while (j <= n && substr(pat, j, 1) != "]") j++
       if (j <= n) {
         cls = substr(pat, i + 1, j - i - 1)
-        if (substr(cls, 1, 1) == "!") {
-          cls = "^" substr(cls, 2)
+        # Git matching (FNM_PATHNAME) never lets a bracket class match "/", but a
+        # negated ERE class does, so exclude it explicitly. A leading "]"
+        # must stay first to remain a literal.
+        if (substr(cls, 1, 1) == "!" || substr(cls, 1, 1) == "^") {
+          cls = substr(cls, 2)
+          if (substr(cls, 1, 1) == "]") {
+            cls = "^]/" substr(cls, 2)
+          } else {
+            cls = "^/" cls
+          }
         }
         re = re "[" cls "]"
         i = j + 1
