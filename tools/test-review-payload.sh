@@ -36,13 +36,18 @@ check() { # <name> <expected> <actual>
   fi
 }
 
-run() { # <decisions-file> <total> <event> <note>
+run() { # <decisions-file> <total> <event> <note> [ignored]
+  local extra=()
+  if [ "$#" -ge 5 ]; then
+    extra=(--argjson ignored "$5")
+  fi
   jq -n \
     --arg commitId "abc123" \
     --arg event "$3" \
     --arg note "$4" \
     --arg marker "human-code-review:abc123" \
     --argjson total "$2" \
+    ${extra[@]+"${extra[@]}"} \
     --slurpfile decisions "$1" \
     -f "$PAYLOAD" > "$TMP/payload.json"
 }
@@ -135,6 +140,14 @@ check_text "multi-line note is kept" \
 # --- the request-changes event is carried through ----------------------------
 run "$TMP/pass.json" 2 REQUEST_CHANGES ""
 check_text "request-changes event is carried" '.event' "REQUEST_CHANGES"
+
+# --- ignored generated files count in header when non-zero -------------------
+run "$TMP/pass.json" 2 APPROVE "" 0
+check_text "zero ignored omits suffix" \
+  '(.body | split("\n") | first)' "## Human code review — 2/2 files"
+run "$TMP/pass.json" 2 APPROVE "" 3
+check_text "positive ignored prints count in header" \
+  '(.body | split("\n") | first)' "## Human code review — 2/2 files (3 generated ignored)"
 
 # --- the anchor-422 fallback moves inline comments into the body -------------
 run "$TMP/mixed.json" 4 COMMENT "Overall note"

@@ -19,6 +19,22 @@ What the version numbers mean for a skill, which is not quite library software:
 
 ## [Unreleased]
 
+### Changed
+
+- `cdtv-human-code-review` now filters out generated files in Phase 0 and lists
+  them in Phase 1 instead of prompting on them: `.gitattributes`
+  `linguist-generated` rules (fetched read-only from the PR head, with
+  `-linguist-generated` / `linguist-generated=false` overrides respected and
+  `.gitattributes` itself never ignored), built-in codegen/build/minified path
+  patterns (keeping lockfiles reviewable unless marked in `.gitattributes`), and
+  top-of-file `@generated` or `generated ... do not edit/modify` comment
+  headers. When every changed file in a PR is generated, the walkthrough reports
+  them in Phase 1 and stops cleanly.
+- `cdtv-human-code-review` now prints the entire diff section of every
+  reviewable file verbatim from first line to last line, removing the 300-line
+  paging cutoff and explicitly forbidding summarizing, eliding, or truncating a
+  reviewable file.
+
 ## [4.0.0] - 2026-12-06
 
 ### Changed

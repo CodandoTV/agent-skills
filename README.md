@@ -45,7 +45,7 @@ sequenceDiagram
 | [`cdtv-triage-work`](skills/cdtv-triage-work/SKILL.md) | Turns a GitHub issue link or a text description of a bug, feature, or tech debt into an agreed plan and local commits: interviews the user, designs a strategy, presents the plan for review, then on approval cuts a feature branch from the updated base branch and commits each step. Never pushes or opens a PR. | You paste an issue link or describe the work and ask to triage, plan, or implement it |
 | [`cdtv-open-pr`](skills/cdtv-open-pr/SKILL.md) | Opens the PR for the current branch with a fixed shape: one sentence for the problem target with a `Closes` line for each issue it resolves, one for how it is solved, then a Mermaid diagram chosen by the change — a sequence diagram for communicating components, a high-level data-flow diagram for a bug fix, or an app-to-dependency diagram for a dependency update. | "open a PR", "raise a pull request", "put this up for review" |
 | [`cdtv-code-review`](skills/cdtv-code-review/SKILL.md) | Reviews a GitHub PR from a clone sitting on the PR's updated base branch: short PR summary, diff-health checklist, integration with the local code, tests and regressions, a green/yellow/orange/red diagnostic, then per-finding triage that publishes the accepted findings to GitHub. Read-only: never checks out or executes PR code. | You paste a `github.com/.../pull/...` URL and ask for a review |
-| [`cdtv-human-code-review`](skills/cdtv-human-code-review/SKILL.md) | Walks a human reviewer through a GitHub PR one file at a time: shows every changed file, records **Pass** or **Comment** per file, then optionally publishes the collected comments and a human-chosen verdict as a GitHub review. Needs no clone and never executes PR code. | You paste a `github.com/.../pull/...` URL and ask for a human walkthrough or a file-by-file review |
+| [`cdtv-human-code-review`](skills/cdtv-human-code-review/SKILL.md) | Walks a human reviewer through a GitHub PR one file at a time: ignores generated files (including `.gitattributes` `linguist-generated` paths), shows every remaining changed file's full diff verbatim without summarizing, records **Pass** or **Comment** per file, then optionally publishes the collected comments and a human-chosen verdict as a GitHub review. Needs no clone and never executes PR code. | You paste a `github.com/.../pull/...` URL and ask for a human walkthrough or a file-by-file review |
 | [`cdtv-address-pr-comments`](skills/cdtv-address-pr-comments/SKILL.md) | Works through the open review threads and comments on a GitHub PR from a clone on its head branch. Each one prompts **Fix and resolve** (smallest change, one local commit, thread resolved), **Comment and resolve** (reply posted, thread resolved), or **Skip**. Never pushes: resolved threads point at commits only the local clone has until the user pushes. | You paste a `github.com/.../pull/...` URL and ask to address, fix, or answer the review comments |
 
 The first four are stages of one pipeline, not alternatives: `cdtv-triage-work`
@@ -222,7 +222,7 @@ skills/
     references/
       publishing-review.md      # payload, file-level policy, error ladder
     scripts/
-      split-patch.sh            # patch -> per-file sections + anchor map
+      split-patch.sh            # patch -> per-file sections + anchor map (filtering generated files)
       review-payload.jq         # decisions -> GitHub review payload
   cdtv-address-pr-comments/
     SKILL.md
