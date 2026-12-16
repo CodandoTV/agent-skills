@@ -19,6 +19,8 @@ What the version numbers mean for a skill, which is not quite library software:
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-16
+
 ### Changed
 
 - `cdtv-human-code-review` now filters out generated files in Phase 0 and lists
@@ -166,7 +168,8 @@ What the version numbers mean for a skill, which is not quite library software:
 - `tools/validate-skills.py` plus the `validate-skills` workflow, keeping frontmatter,
   the catalog description cap, and the paths cited by each body in sync.
 
-[Unreleased]: https://github.com/CodandoTV/agent-skills/compare/v4.0.0...HEAD
+[Unreleased]: https://github.com/CodandoTV/agent-skills/compare/v4.1.0...HEAD
+[4.1.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v4.1.0
 [4.0.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v4.0.0
 [3.0.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v3.0.0
 [2.3.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v2.3.0
