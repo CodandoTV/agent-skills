@@ -47,6 +47,7 @@ sequenceDiagram
 | [`cdtv-code-review`](skills/cdtv-code-review/SKILL.md) | Reviews a GitHub PR from a clone sitting on the PR's updated base branch: short PR summary, diff-health checklist, integration with the local code, tests and regressions, a green/yellow/orange/red diagnostic, then per-finding triage that publishes the accepted findings to GitHub. Read-only: never checks out or executes PR code. | You paste a `github.com/.../pull/...` URL and ask for a review |
 | [`cdtv-human-code-review`](skills/cdtv-human-code-review/SKILL.md) | Walks a human reviewer through a GitHub PR one file at a time: ignores generated files (including `.gitattributes` `linguist-generated` paths), shows every remaining changed file's full diff verbatim without summarizing, records **Pass** or **Comment** per file, then optionally publishes the collected comments and a human-chosen verdict as a GitHub review. Needs no clone and never executes PR code. | You paste a `github.com/.../pull/...` URL and ask for a human walkthrough or a file-by-file review |
 | [`cdtv-address-pr-comments`](skills/cdtv-address-pr-comments/SKILL.md) | Works through the open review threads and comments on a GitHub PR from a clone on its head branch. Each one prompts **Fix and resolve** (smallest change, one local commit, thread resolved), **Comment and resolve** (reply posted, thread resolved), or **Skip**. Never pushes: resolved threads point at commits only the local clone has until the user pushes. | You paste a `github.com/.../pull/...` URL and ask to address, fix, or answer the review comments |
+| [`cdtv-setup-glossary`](skills/cdtv-setup-glossary/SKILL.md) | Scans a repository, resolves naming and structure ambiguities with the user, and generates or updates a domain glossary (`CONTEXT.md` or `CONTEXT-MAP.md`) and component folder-placement rules wired into `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, or `.agents/rules/naming-and-placement.md`. | "create a glossary", "define naming rules", "where should new components go", "standardize folder structure" |
 
 The first four are stages of one pipeline, not alternatives: `cdtv-triage-work`
 starts from an issue or a description and ends at local commits on a feature
@@ -67,7 +68,8 @@ Global (available in every project):
 ```bash
 npx skills add CodandoTV/agent-skills -g \
   --skill cdtv-triage-work --skill cdtv-code-review --skill cdtv-open-pr \
-  --skill cdtv-address-pr-comments --skill cdtv-human-code-review
+  --skill cdtv-address-pr-comments --skill cdtv-human-code-review \
+  --skill cdtv-setup-glossary
 ```
 
 Preview without installing (lists what the repository contains):
@@ -82,7 +84,8 @@ that repository):
 ```bash
 npx skills add CodandoTV/agent-skills \
   --skill cdtv-triage-work --skill cdtv-code-review --skill cdtv-open-pr \
-  --skill cdtv-address-pr-comments --skill cdtv-human-code-review
+  --skill cdtv-address-pr-comments --skill cdtv-human-code-review \
+  --skill cdtv-setup-glossary
 ```
 
 The installer symlinks into the detected agent directories by default. From a
@@ -92,14 +95,15 @@ Manual install — copy the folders into any skill root your agent watches:
 
 ```bash
 cp -R skills/cdtv-triage-work skills/cdtv-code-review skills/cdtv-open-pr \
-  skills/cdtv-address-pr-comments skills/cdtv-human-code-review ~/.agents/skills/
+  skills/cdtv-address-pr-comments skills/cdtv-human-code-review \
+  skills/cdtv-setup-glossary ~/.agents/skills/
 ```
 
 Update later with:
 
 ```bash
 npx skills update cdtv-triage-work cdtv-code-review cdtv-open-pr \
-  cdtv-address-pr-comments cdtv-human-code-review
+  cdtv-address-pr-comments cdtv-human-code-review cdtv-setup-glossary
 ```
 
 ## Versioning
@@ -114,7 +118,8 @@ Installing without a ref follows `main`, so corrections arrive with
 ```bash
 npx skills add CodandoTV/agent-skills -g \
   --skill cdtv-triage-work --skill cdtv-code-review --skill cdtv-open-pr \
-  --skill cdtv-address-pr-comments --skill cdtv-human-code-review
+  --skill cdtv-address-pr-comments --skill cdtv-human-code-review \
+  --skill cdtv-setup-glossary
 ```
 
 Pinning a release holds the skill still:
@@ -122,7 +127,8 @@ Pinning a release holds the skill still:
 ```bash
 npx skills add CodandoTV/agent-skills#v4.0.0 -g \
   --skill cdtv-triage-work --skill cdtv-code-review --skill cdtv-open-pr \
-  --skill cdtv-address-pr-comments --skill cdtv-human-code-review
+  --skill cdtv-address-pr-comments --skill cdtv-human-code-review \
+  --skill cdtv-setup-glossary
 ```
 
 v2.3.0 and earlier use the pre-rename names (`local-*`, `human-code-review`).
@@ -246,6 +252,10 @@ skills/
     references/
       interview-checklist.md
       plan-template.md
+  cdtv-setup-glossary/
+    SKILL.md
+    references/
+      glossary-template.md
 tools/
   validate-skills.py            # frontmatter, catalog cap, cited paths
   drift.sh                      # installed copy vs checkout
