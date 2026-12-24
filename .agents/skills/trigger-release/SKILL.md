@@ -1,5 +1,7 @@
 ---
 name: trigger-release
+metadata:
+  internal: true
 description: >-
   Trigger and publish a release for the agent-skills repository using
   tools/release.sh and CHANGELOG.md. Validates preconditions, runs a dry-run,
