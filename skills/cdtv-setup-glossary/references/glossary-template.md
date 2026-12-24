@@ -49,7 +49,7 @@ Each module owns its own `CONTEXT.md` glossary and placement rules.
 
 ---
 
-## Assistant Directive Snippet (`AGENTS.md` / `GEMINI.md` / `.agents/rules/naming-and-placement.md`)
+## Assistant Directive Snippet (`AGENTS.md` / `GEMINI.md` / `CLAUDE.md` / `.agents/rules/naming-and-placement.md`)
 
 ```markdown
 ## Naming & Component Placement

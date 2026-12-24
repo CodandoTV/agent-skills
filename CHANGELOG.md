@@ -21,7 +21,7 @@ What the version numbers mean for a skill, which is not quite library software:
 
 ### Added
 
-- `cdtv-glossary` skill to scan a repository, resolve naming and structure
+- `cdtv-setup-glossary` skill to scan a repository, resolve naming and structure
   ambiguities with the user, and generate or update `CONTEXT.md` /
   `CONTEXT-MAP.md` and assistant placement directives.
 

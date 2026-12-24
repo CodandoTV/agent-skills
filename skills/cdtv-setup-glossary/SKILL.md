@@ -1,5 +1,5 @@
 ---
-name: cdtv-glossary
+name: cdtv-setup-glossary
 description: >-
   Generate or update a project domain glossary (CONTEXT.md or CONTEXT-MAP.md)
   and component folder-placement rules so code assistants choose consistent
@@ -12,7 +12,7 @@ description: >-
 
 Scan the repository, resolve ambiguities with the user, and produce a concise
 glossary + folder-placement guide (`CONTEXT.md`, or `CONTEXT-MAP.md` with
-per-module `CONTEXT.md` files) wired into `AGENTS.md` / `GEMINI.md` so code
+per-module `CONTEXT.md` files) wired into `AGENTS.md` / `GEMINI.md` / `CLAUDE.md` so code
 assistants consult it before creating any new file, folder, or symbol.
 
 The skill directory is the base directory printed in `<skill_resources>`; call
@@ -26,8 +26,8 @@ it `$SKILL_DIR`. Resolve every reference path against it.
 - **Keep `CONTEXT.md` free of implementation tutorials.** It is a naming and
   placement reference, not a spec or changelog.
 - **Do not overwrite existing rules without showing the diff/plan first.** If
-  `CONTEXT.md`, `CONTEXT-MAP.md`, `AGENTS.md`, or `GEMINI.md` already exist,
-  merge new entries cleanly and preserve unrelated instructions.
+  `CONTEXT.md`, `CONTEXT-MAP.md`, `AGENTS.md`, `GEMINI.md`, or `CLAUDE.md`
+  already exist, merge new entries cleanly and preserve unrelated instructions.
 
 ---
 
@@ -61,7 +61,7 @@ resolve ambiguity:
 3. **Legacy / deprecated patterns:** Are there existing folders or suffixes
    that assistants must **not** imitate for new code?
 4. **Rule target:** Should the assistant directive be added to `AGENTS.md`,
-   `GEMINI.md`, or `.agents/rules/naming-and-placement.md`?
+   `GEMINI.md`, `CLAUDE.md`, or `.agents/rules/naming-and-placement.md`?
 
 ---
 
@@ -76,8 +76,8 @@ repository's stack and agreed conventions.
    - **Disambiguation & Deprecated Patterns:** short, actionable bullet rules
      resolving edge cases (e.g., shared UI vs. feature UI, `UseCase` vs.
      `Service`).
-2. **Wire the assistant directive** into `AGENTS.md`, `GEMINI.md`, or
-   `.agents/rules/naming-and-placement.md`:
+2. **Wire the assistant directive** into `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`,
+   or `.agents/rules/naming-and-placement.md`:
    - Instruct the assistant to read `CONTEXT.md` (and `CONTEXT-MAP.md` if
      present) before creating any new file, folder, or component.
    - Instruct it to use only canonical domain terms, follow the placement
