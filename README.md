@@ -48,6 +48,7 @@ sequenceDiagram
 | [`cdtv-human-code-review`](skills/cdtv-human-code-review/SKILL.md) | Walks a human reviewer through a GitHub PR one file at a time: ignores generated files (including `.gitattributes` `linguist-generated` paths), shows every remaining changed file's full diff verbatim without summarizing, records **Pass** or **Comment** per file, then optionally publishes the collected comments and a human-chosen verdict as a GitHub review. Needs no clone and never executes PR code. | You paste a `github.com/.../pull/...` URL and ask for a human walkthrough or a file-by-file review |
 | [`cdtv-address-pr-comments`](skills/cdtv-address-pr-comments/SKILL.md) | Works through the open review threads and comments on a GitHub PR from a clone on its head branch. Each one prompts **Fix and resolve** (smallest change, one local commit, thread resolved), **Comment and resolve** (reply posted, thread resolved), or **Skip**. Never pushes: resolved threads point at commits only the local clone has until the user pushes. | You paste a `github.com/.../pull/...` URL and ask to address, fix, or answer the review comments |
 | [`cdtv-setup-glossary`](skills/cdtv-setup-glossary/SKILL.md) | Scans a repository, resolves naming and structure ambiguities with the user, and generates or updates a domain glossary (`CONTEXT.md` or `CONTEXT-MAP.md`) and component folder-placement rules wired into `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, or `.agents/rules/naming-and-placement.md`. | "create a glossary", "define naming rules", "where should new components go", "standardize folder structure" |
+| [`trigger-release`](skills/trigger-release/SKILL.md) | Repo-specific HITL workflow for `agent-skills`: validates preconditions, runs `tools/release.sh --dry-run` against `CHANGELOG.md`, asks for explicit approval, publishes the tag and GitHub release via `make release`, and verifies the release URL. | "trigger a release", "publish a release", "cut a release", "release version X.Y.Z" |
 
 The first four are stages of one pipeline, not alternatives: `cdtv-triage-work`
 starts from an issue or a description and ends at local commits on a feature
@@ -256,6 +257,8 @@ skills/
     SKILL.md
     references/
       glossary-template.md
+  trigger-release/
+    SKILL.md
 tools/
   validate-skills.py            # frontmatter, catalog cap, cited paths
   drift.sh                      # installed copy vs checkout
