@@ -13,10 +13,13 @@ description: >-
 Publish a release for the `agent-skills` repository using `tools/release.sh`
 (or `make release VERSION=x.y.z`).
 
-This skill assumes `CHANGELOG.md` has already been updated with a
-`## [X.Y.Z] - YYYY-MM-DD` section and committed. It validates the repository,
-runs a dry-run, asks for explicit human approval, executes the release, and
-verifies the published GitHub release.
+If `CHANGELOG.md` already has an unreleased `## [X.Y.Z] - YYYY-MM-DD` section
+committed, this skill uses it directly. Otherwise, it drafts the section from
+`## [Unreleased]` and commits since the latest tag, updates `CHANGELOG.md`
+(including the `[Unreleased]` and `[X.Y.Z]` reference links) after user
+confirmation, and commits it. It then validates the repository, runs a dry-run,
+asks for explicit human approval, executes the release, and verifies the
+published GitHub release.
 
 ## Process
 
@@ -35,10 +38,31 @@ git tag --sort=-v:refname | head -n 5
 
 If the latest `## [X.Y.Z]` section in `CHANGELOG.md` does not yet have a
 matching `vX.Y.Z` tag, propose `X.Y.Z` and confirm it with the user before
-proceeding. If no unreleased version section exists in `CHANGELOG.md`, stop and
-tell the user to add and commit `## [X.Y.Z] - YYYY-MM-DD` first.
+proceeding.
 
-**Completion criterion:** a validated `major.minor.patch` version string.
+If no unreleased `## [X.Y.Z]` section exists in `CHANGELOG.md`:
+
+1. Ensure the working tree is clean (`git status --porcelain` is empty); if
+   uncommitted changes exist, stop and ask the user to commit or stash them
+   first.
+2. Inspect `## [Unreleased]` in `CHANGELOG.md` and the commits since the latest
+   tag (`git log <latest-tag>..HEAD --oneline`). If there are no unreleased
+   entries and no commits since the latest tag, stop and inform the user.
+3. If the user did not provide a version, propose `X.Y.Z` based on the SemVer
+   rules in `CHANGELOG.md` (Major / Minor / Patch). Draft the
+   `## [X.Y.Z] - YYYY-MM-DD` entries from `## [Unreleased]` and any notable
+   commits since `<latest-tag>`.
+4. Present the proposed version and `CHANGELOG.md` diff to the user and ask for
+   confirmation.
+5. Once confirmed, update `CHANGELOG.md`:
+   - Move `## [Unreleased]` entries into `## [X.Y.Z] - YYYY-MM-DD` (keeping
+     `## [Unreleased]` above it).
+   - Update `[Unreleased]: .../compare/v<latest-tag>...HEAD` to point at
+     `vX.Y.Z...HEAD` and add `[X.Y.Z]: .../releases/tag/vX.Y.Z` at the bottom.
+6. Commit `CHANGELOG.md` locally (e.g., `docs: prepare changelog for vX.Y.Z`).
+
+**Completion criterion:** a validated `major.minor.patch` version string and a
+committed `## [X.Y.Z]` section in `CHANGELOG.md`.
 
 ### 2. Run pre-flight checks
 
@@ -122,9 +146,11 @@ Report the published release URL to the user.
 
 - **Dirty working tree** — `tools/release.sh` refuses to run; list the dirty
   files and stop.
-- **Missing or empty `CHANGELOG.md` section** — `tools/release.sh` requires
-  `## [X.Y.Z]` with non-empty content; stop and ask the user to add and commit
-  it first.
+- **Missing or empty `CHANGELOG.md` section** — If no unreleased `## [X.Y.Z]`
+  section exists, Step 1 drafts it from `## [Unreleased]` and commits since the
+  latest tag, confirms with the user, and commits `CHANGELOG.md`. If
+  `## [X.Y.Z]` exists but is empty, `tools/release.sh` refuses to run; ask the
+  user what entries to add.
 - **Tag already exists** — `tools/release.sh` refuses to overwrite an existing
   tag; stop and report it.
 - **Skill validation fails** — `tools/validate-skills.py` failed; report the
