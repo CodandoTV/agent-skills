@@ -19,11 +19,15 @@ What the version numbers mean for a skill, which is not quite library software:
 
 ## [Unreleased]
 
+## [4.2.0] - 2026-12-24
+
 ### Added
 
 - `cdtv-setup-glossary` skill to scan a repository, resolve naming and structure
   ambiguities with the user, and generate or update `CONTEXT.md` /
   `CONTEXT-MAP.md` and assistant placement directives.
+- Repo-internal `trigger-release` skill, `AGENTS.md`, and `CLAUDE.md` for
+  releasing and maintaining skills in this repository.
 
 ## [4.1.0] - 2026-12-16
 
@@ -174,7 +178,8 @@ What the version numbers mean for a skill, which is not quite library software:
 - `tools/validate-skills.py` plus the `validate-skills` workflow, keeping frontmatter,
   the catalog description cap, and the paths cited by each body in sync.
 
-[Unreleased]: https://github.com/CodandoTV/agent-skills/compare/v4.1.0...HEAD
+[Unreleased]: https://github.com/CodandoTV/agent-skills/compare/v4.2.0...HEAD
+[4.2.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v4.2.0
 [4.1.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v4.1.0
 [4.0.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v4.0.0
 [3.0.0]: https://github.com/CodandoTV/agent-skills/releases/tag/v3.0.0
